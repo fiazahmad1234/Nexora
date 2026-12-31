@@ -1,4 +1,6 @@
-import React, { useState, useMemo, useEffect } from 'react';
+
+import React, { useState, useMemo } from 'react';
+import { saveSubmission } from '../lib/saveSubmission';
 
 const RATES_PER_MILE = {
   'Dry Van': 2.15,
@@ -11,88 +13,153 @@ const RATES_PER_MILE = {
 const inputCls =
   'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-teal-600/15';
 
+const getToday = () => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
+
+const initialForm = {
+  name: '',
+  phone: '',
+  pickup: '',
+  drop: '',
+  equip: 'Dry Van',
+  miles: 780,
+  weight: 38000,
+  date: getToday(),
+  notes: '',
+};
+
 export default function BookLoadPage({ onNotify }) {
-  const today = new Date().toISOString().split('T')[0];
-
-  const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    pickup: '',
-    drop: '',
-    equip: 'Dry Van',
-    miles: 780,
-    weight: 38000,
-    date: today,
-    notes: '',
-  });
-
+  const [form, setForm] = useState(initialForm);
   const [bookings, setBookings] = useState([]);
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('nexora_bookings') || '[]');
-      setBookings(saved);
-    } catch {
-      setBookings([]);
-    }
-  }, []);
+  const [submitting, setSubmitting] = useState(false);
 
   const rpm = RATES_PER_MILE[form.equip] || 2.15;
+
   const estimatedTotal = useMemo(() => {
-    const m = Math.max(0, parseFloat(form.miles) || 0);
-    return (m * rpm).toLocaleString('en-US', {
+    const miles = Math.max(0, Number(form.miles) || 0);
+
+    return (miles * rpm).toLocaleString('en-US', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
   }, [form.miles, rpm]);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const newBooking = {
-      id: 'NX-' + Math.floor(1000 + Math.random() * 9000),
-      ...form,
-      status: 'Pending Dispatch',
-    };
-    const updated = [newBooking, ...bookings].slice(0, 10);
-    setBookings(updated);
-    localStorage.setItem('nexora_bookings', JSON.stringify(updated));
-    onNotify(`Load ${newBooking.id} submitted! Our dispatcher will call shortly.`);
-    setForm((prev) => ({ ...prev, name: '', phone: '', pickup: '', drop: '', notes: '' }));
+  const updateField = (field, value) => {
+    setForm((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
   };
 
-  const clearHistory = () => {
-    setBookings([]);
-    localStorage.removeItem('nexora_bookings');
-    onNotify('Booking history cleared.');
+  const notify = (message, type = 'success') => {
+    if (onNotify) {
+      onNotify(message, type);
+    } else if (type === 'error') {
+      alert(message);
+    } else {
+      alert(message);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (submitting) return;
+
+    if (Number(form.miles) < 10) {
+      notify('Please enter at least 10 miles.', 'error');
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const referenceId = await saveSubmission({
+        type: 'booking',
+        data: {
+          ...form,
+          miles: Number(form.miles),
+          weight: Number(form.weight),
+          estimatedRate: Number(
+            (Number(form.miles) * rpm).toFixed(2)
+          ),
+          ratePerMile: rpm,
+        },
+        status: 'Pending Dispatch',
+      });
+
+      const newBooking = {
+        id: referenceId,
+        ...form,
+        status: 'Pending Dispatch',
+      };
+
+      setBookings((prev) => [newBooking, ...prev].slice(0, 10));
+
+      setForm({
+        ...initialForm,
+        date: getToday(),
+      });
+
+      notify(`Load ${referenceId} submitted successfully!`, 'success');
+
+    } catch (error) {
+      console.error('Booking submission error:', error);
+
+      notify(
+        error?.message || 'Booking failed. Please check your Supabase connection and try again.',
+        'error'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div>
       <section className="bg-gradient-to-r from-[#0b1f33] to-[#132f4a] py-14 text-center text-white">
         <div className="mx-auto max-w-4xl px-5">
-          <h1 className="mb-2 text-3xl font-extrabold sm:text-4xl">Book a Load</h1>
+          <h1 className="mb-2 text-3xl font-extrabold sm:text-4xl">
+            Book a Load
+          </h1>
+
           <p className="text-sm text-slate-300 sm:text-base">
-            Enter your shipment or lane details below for an instant estimated rate and immediate
-            dispatch confirmation.
+            Enter your shipment or lane details below for an estimated
+            rate and dispatch review.
           </p>
         </div>
       </section>
 
       <section className="py-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-6 px-5 lg:grid-cols-12">
+
+          {/* Booking Form */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
-            <h2 className="mb-5 text-xl font-bold text-[#0b1f33]">Load Booking Form</h2>
-            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <h2 className="mb-5 text-xl font-bold text-[#0b1f33]">
+              Load Booking Form
+            </h2>
+
+            <form
+              onSubmit={handleSubmit}
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+            >
               <div>
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Company / Full Name *
                 </label>
+
                 <input
                   type="text"
                   required
                   placeholder="e.g. Apex Carriers LLC"
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  onChange={(e) => updateField('name', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -101,12 +168,13 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Phone Number *
                 </label>
+
                 <input
                   type="tel"
                   required
                   placeholder="+1 (555) 234-5678"
                   value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(e) => updateField('phone', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -115,12 +183,13 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Pickup City / State *
                 </label>
+
                 <input
                   type="text"
                   required
                   placeholder="e.g. Dallas, TX"
                   value={form.pickup}
-                  onChange={(e) => setForm({ ...form, pickup: e.target.value })}
+                  onChange={(e) => updateField('pickup', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -129,12 +198,13 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Delivery City / State *
                 </label>
+
                 <input
                   type="text"
                   required
                   placeholder="e.g. Atlanta, GA"
                   value={form.drop}
-                  onChange={(e) => setForm({ ...form, drop: e.target.value })}
+                  onChange={(e) => updateField('drop', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -143,9 +213,10 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Equipment Type
                 </label>
+
                 <select
                   value={form.equip}
-                  onChange={(e) => setForm({ ...form, equip: e.target.value })}
+                  onChange={(e) => updateField('equip', e.target.value)}
                   className={inputCls}
                 >
                   {Object.keys(RATES_PER_MILE).map((eq) => (
@@ -160,12 +231,13 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Estimated Miles *
                 </label>
+
                 <input
                   type="number"
                   min="10"
                   required
                   value={form.miles}
-                  onChange={(e) => setForm({ ...form, miles: e.target.value })}
+                  onChange={(e) => updateField('miles', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -174,11 +246,12 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Weight (lbs)
                 </label>
+
                 <input
                   type="number"
                   min="100"
                   value={form.weight}
-                  onChange={(e) => setForm({ ...form, weight: e.target.value })}
+                  onChange={(e) => updateField('weight', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -187,11 +260,13 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Pickup Date *
                 </label>
+
                 <input
                   type="date"
                   required
+                  min={getToday()}
                   value={form.date}
-                  onChange={(e) => setForm({ ...form, date: e.target.value })}
+                  onChange={(e) => updateField('date', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -200,11 +275,12 @@ export default function BookLoadPage({ onNotify }) {
                 <label className="mb-1 block text-xs font-semibold text-[#0b1f33]">
                   Special Instructions (Optional)
                 </label>
+
                 <textarea
                   rows="3"
                   placeholder="Appointment time, liftgate, tarp, or temperature notes..."
                   value={form.notes}
-                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  onChange={(e) => updateField('notes', e.target.value)}
                   className={inputCls}
                 />
               </div>
@@ -212,46 +288,59 @@ export default function BookLoadPage({ onNotify }) {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#0f766e] py-3 text-sm font-semibold text-white transition hover:bg-[#0d9488]"
+                  disabled={submitting}
+                  className="w-full rounded-lg bg-[#0f766e] py-3 text-sm font-semibold text-white transition hover:bg-[#0d9488] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Submit Load Booking
+                  {submitting ? 'Submitting Booking...' : 'Submit Load Booking'}
                 </button>
               </div>
             </form>
           </div>
 
+          {/* Right Side */}
           <div className="space-y-6 lg:col-span-5">
+
+            {/* Rate Estimate */}
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="mb-1 text-lg font-bold text-[#0b1f33]">Instant Rate Estimate</h3>
+              <h3 className="mb-1 text-lg font-bold text-[#0b1f33]">
+                Instant Rate Estimate
+              </h3>
+
               <p className="mb-4 text-sm text-slate-600">
-                Based on current equipment averages and estimated mileage.
+                Based on equipment averages and estimated mileage.
               </p>
+
               <div className="rounded-lg border border-teal-200 bg-teal-50 p-5">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#0f766e]">
                   Estimated Linehaul Rate
                 </div>
+
                 <div className="mt-1 text-3xl font-extrabold text-[#0b1f33]">
                   ${estimatedTotal}
                 </div>
+
                 <div className="mt-1 text-xs text-slate-600">
                   Rate per mile: ${rpm.toFixed(2)}/mi ({form.equip})
                 </div>
               </div>
+
+              <p className="mt-3 text-xs text-slate-500">
+                Estimate only. Final pricing is subject to dispatch confirmation.
+              </p>
             </div>
 
+            {/* Recent Bookings */}
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-lg font-bold text-[#0b1f33]">Recent Bookings</h3>
-                {bookings.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={clearHistory}
-                    className="text-xs font-semibold text-red-600 hover:underline"
-                  >
-                    Clear
-                  </button>
-                )}
+                <h3 className="text-lg font-bold text-[#0b1f33]">
+                  Recent Bookings
+                </h3>
+
+                <span className="text-xs text-slate-500">
+                  {bookings.length} submitted
+                </span>
               </div>
+
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
@@ -262,24 +351,38 @@ export default function BookLoadPage({ onNotify }) {
                       <th className="px-3 py-2">Status</th>
                     </tr>
                   </thead>
+
                   <tbody>
                     {bookings.length === 0 ? (
                       <tr>
-                        <td colSpan="4" className="px-3 py-5 text-center text-slate-500">
-                          No bookings submitted yet.
+                        <td
+                          colSpan="4"
+                          className="px-3 py-5 text-center text-slate-500"
+                        >
+                          No bookings submitted in this session.
                         </td>
                       </tr>
                     ) : (
-                      bookings.map((b) => (
-                        <tr key={b.id} className="border-b border-slate-100">
-                          <td className="px-3 py-2.5 font-bold text-[#0b1f33]">{b.id}</td>
-                          <td className="px-3 py-2.5">
-                            {b.pickup} → {b.drop}
+                      bookings.map((booking) => (
+                        <tr
+                          key={booking.id}
+                          className="border-b border-slate-100"
+                        >
+                          <td className="px-3 py-2.5 font-bold text-[#0b1f33]">
+                            {booking.id}
                           </td>
-                          <td className="px-3 py-2.5">{b.equip}</td>
+
+                          <td className="px-3 py-2.5">
+                            {booking.pickup} → {booking.drop}
+                          </td>
+
+                          <td className="px-3 py-2.5">
+                            {booking.equip}
+                          </td>
+
                           <td className="px-3 py-2.5">
                             <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
-                              {b.status}
+                              {booking.status}
                             </span>
                           </td>
                         </tr>
@@ -288,7 +391,13 @@ export default function BookLoadPage({ onNotify }) {
                   </tbody>
                 </table>
               </div>
+
+              <p className="mt-3 text-xs text-slate-500">
+                Your booking is saved in Supabase. This list shows
+                bookings submitted during the current page session.
+              </p>
             </div>
+
           </div>
         </div>
       </section>

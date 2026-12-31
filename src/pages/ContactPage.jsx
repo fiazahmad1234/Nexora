@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-
+import { saveSubmission } from '../lib/saveSubmission';
 const TRUCK_IMAGE =
   "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85";
 
@@ -69,19 +69,35 @@ export default function ContactPage({ onNotify }) {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ 
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    // Frontend confirmation only.
-    // Connect this handler to your backend/email service to send messages.
+  try {
+    await saveSubmission({
+      type: 'contact',
+      data: form,
+      status: 'New'
+    });
+
     setSubmitted(true);
+    setForm(initialForm);
 
     if (onNotify) {
-      onNotify("Your inquiry has been submitted successfully.", "success");
+      onNotify(
+        'Your inquiry has been submitted successfully.',
+        'success'
+      );
     }
 
-    setForm(initialForm);
-  };
+  } catch (error) {
+    console.error('Contact submission error:', error);
+    if (onNotify) {
+      onNotify('Unable to submit your inquiry. Please try again.', 'error');
+    }
+  }
+};
+
 
   const inputClass =
     "w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-4 py-3.5 text-sm text-[#10243d] outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:ring-4 focus:ring-teal-600/10";

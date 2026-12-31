@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { saveSubmission } from '../lib/saveSubmission';
 
 const HERO_BG =
   'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=80';
@@ -240,10 +241,17 @@ export default function HomePage({ onNavigate }) {
     notes: '',
   });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ 
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const ref = `NXR-${Math.floor(100000 + Math.random() * 900000)}`;
+  try {
+    const ref = await saveSubmission({
+      type: 'dispatch',
+      data: submission,
+      status: 'New'
+    });
+
     setSubmittedRef(ref);
 
     setSubmission({
@@ -257,7 +265,13 @@ export default function HomePage({ onNavigate }) {
       destination: '',
       notes: '',
     });
-  };
+
+  } catch (error) {
+    console.error('Dispatch submission error:', error);
+    alert('Unable to submit. Please try again.');
+  }
+};
+
 
   return (
     <div className="min-h-screen bg-[#071b32] text-slate-100">
@@ -279,7 +293,7 @@ export default function HomePage({ onNavigate }) {
           <div className="absolute -bottom-48 -left-32 h-[450px] w-[450px] rotate-45 bg-[#0f766e]/10" />
         </div>
 
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 py-16 lg:grid-cols-12 lg:py-24">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 md:px-0 py-16 lg:grid-cols-12 lg:py-24">
 
           <div className="lg:col-span-7">
             <div className="mb-5 flex flex-wrap items-center gap-3">

@@ -26,6 +26,7 @@ export default function App() {
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
 
       <main className="flex-1">
+
         {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
         {currentPage === 'services' && <ServicesPage onNavigate={handleNavigate} />}
         {currentPage === 'book' && <BookLoadPage onNotify={showToast} />}

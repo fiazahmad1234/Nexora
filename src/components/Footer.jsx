@@ -130,8 +130,7 @@ export default function Footer({ onNavigate }) {
           <div className="lg:col-span-2">
             <h4 className="mb-5 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white">
               <span className="h-4 w-1 rounded-full bg-[#f97316]" />
-              Pages
-            </h4>
+                   Links            </h4>
 
             <ul className="space-y-3.5 text-sm">
               {[
@@ -249,7 +248,7 @@ export default function Footer({ onNavigate }) {
         {/* Bottom Legal Bar */}
         <div className="flex flex-col items-start justify-between gap-4 pt-6 text-xs sm:flex-row sm:items-center">
           <span className="text-slate-500">
-            © 2026 Nexora Logistics. All rights reserved.
+            © 2027 Nexora Logistics. All rights reserved.
           </span>
 
           <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-medium uppercase tracking-wider text-slate-400">
