@@ -12,7 +12,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '5% / load (or $225/wk)',
     marketRpm: '$2.15 – $2.90 / mi',
     payload: 'Up to 45,000 lbs',
-    image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://www.ykfreight.com/media/cke_uploads/2025/11/07/alabama-dry-van-freight-photo.webp',
     desc: 'High-volume general and palletized freight across regional and OTR lanes with minimal deadhead.',
   },
   {
@@ -22,7 +22,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '5% / load (or $265/wk)',
     marketRpm: '$2.65 – $3.50 / mi',
     payload: '-20°F to +70°F • Food & Pharma',
-    image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://www.girleylegacytrucking.com/equipment-reefer.jpg',
     desc: 'Temperature-controlled freight with strict appointment tracking, lumper logs, and detention claims.',
   },
   {
@@ -32,7 +32,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $285/wk)',
     marketRpm: '$2.85 – $3.95 / mi',
     payload: 'Up to 48,000 lbs • Steel & Lumber',
-    image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://nelson-homes.com/media/images/DSC_0061-2_iKTfaPr.2e16d0ba.fill-1920x1080.jpg',
     desc: 'Open-deck freight with tarp pay, chain/binder load matching, and route-specific rate negotiation.',
   },
   {
@@ -42,7 +42,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $295/wk)',
     marketRpm: '$3.05 – $4.15 / mi',
     payload: 'Tall Machinery & Equipment',
-    image: 'https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://lectura.press/media-storage/press_releases/1%28346%29.jpg',
     desc: 'Lower deck height for oversized industrial units, lifts, and roll-on cargo with permit coordination.',
   },
   {
@@ -52,7 +52,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $195/wk)',
     marketRpm: '$1.85 – $2.60 / mi',
     payload: 'Up to 10,000 lbs • Pallet Jack',
-    image: 'https://images.unsplash.com/photo-1591768793355-74d04bb6608f?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://www.monarchtruck.com/sites/default/files/products/H1485rear.jpg',
     desc: 'Dedicated metro, final-mile, and 300-mile regional lanes with liftgate and inside-delivery pay.',
   },
   {
@@ -62,7 +62,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $215/wk)',
     marketRpm: '$2.30 – $3.20 / mi',
     payload: 'Partial & Full Express Loads',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://s3.amazonaws.com/freightrun.filesystem.public/image/Commercial%20Hot%20Shot%20Trucking%20Equipment%20Setup.jpg',
     desc: 'Time-critical oilfield, auto, and construction freight matched for fast turnaround and strong margins.',
   },
   {
@@ -72,7 +72,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '5% / load (or $230/wk)',
     marketRpm: '$1.95 – $2.75 / mi',
     payload: 'Drop-and-Hook Trailer Moves',
-    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://www.girleylegacytrucking.com/equipment-reefer.jpg',
     desc: 'Pre-loaded trailer relays, DC shuttles, and intermodal moves designed to maximize daily hours.',
   },
   {
@@ -82,7 +82,7 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $300/wk)',
     marketRpm: '$3.00 – $3.90 / mi',
     payload: 'Weather-Sensitive Cargo',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://carmeco.com/images/truck.jpg',
     desc: 'Enclosed flatbed flexibility with fast loading/unloading and premium weather-protected rates.',
   },
   {
@@ -92,11 +92,10 @@ const EQUIPMENT_LIST = [
     dispatchFee: '7% / load (custom quote)',
     marketRpm: '$4.20+ / mi',
     payload: 'Heavy Earthmovers & Escorts',
-    image: 'https://images.unsplash.com/photo-1565891741441-64926e441838?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://omnipermits.com/storage/article/es11/heavy-haul-excavator-transport-lowboy-trailer-usa-cmp.webp',
     desc: 'Specialized project freight with superload negotiation, escort coordination, and detention defense.',
   },
 ];
-
 const FILTERS = [
   { id: 'all', label: 'All Equipment (9)' },
   { id: 'van', label: 'Van, Reefer & Power Only' },

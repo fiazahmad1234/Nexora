@@ -142,7 +142,7 @@ export default function BookLoadPage({ onNotify }) {
           {/* Booking Form */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
             <h2 className="mb-5 text-xl font-bold text-[#0b1f33]">
-              Load Booking Form
+              Booking Your Load
             </h2>
 
             <form
@@ -393,8 +393,7 @@ export default function BookLoadPage({ onNotify }) {
               </div>
 
               <p className="mt-3 text-xs text-slate-500">
-                Your booking is saved in Supabase. This list shows
-                bookings submitted during the current page session.
+                Your message has been submitted to admin. we will contact with you within 20 minute.
               </p>
             </div>
 
