@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+
+import SaleBanner from '../components/UsaCoverageMap';
+
 import { saveSubmission } from '../lib/saveSubmission';
 const TRUCK_IMAGE =
   "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85";
@@ -474,6 +477,10 @@ export default function ContactPage({ onNotify }) {
 
         </div>
       </section>
+       <>
+      <SaleBanner />
+      {/* Your website content */}
+    </> 
 
       {/* WHY CONTACT US */}
       <section className="bg-white px-4 py-12 sm:px-8 sm:py-16">

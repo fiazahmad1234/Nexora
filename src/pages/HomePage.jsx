@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import SaleBanner from '../components/UsaCoverageMap';
+
 import { saveSubmission } from '../lib/saveSubmission';
 
 const HERO_BG =
@@ -786,6 +788,12 @@ export default function HomePage({ onNavigate }) {
           </div>
         </div>
       </section>
+
+        <>
+      <SaleBanner />
+      {/* Your website content */}
+    </> 
+
 
       {/* EQUIPMENT MATRIX */}
       <section className="border-t border-[#dce7ed] bg-white py-20 text-slate-900">
