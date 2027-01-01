@@ -1,3 +1,4 @@
+
 import React from 'react';
 
 const EQUIPMENT_LINKS = [
@@ -6,6 +7,14 @@ const EQUIPMENT_LINKS = [
   { label: 'Flatbed & Step Deck', page: 'services' },
   { label: 'Box Truck & Hotshot', page: 'services' },
   { label: 'Power Only & RGN', page: 'book' },
+];
+
+const PAGE_LINKS = [
+  { id: 'home', label: 'Home' },
+  { id: 'services', label: 'Services' },
+  { id: 'book', label: 'Book a Load' },
+  { id: 'about', label: 'About Us' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export default function Footer({ onNavigate }) {
@@ -18,7 +27,8 @@ export default function Footer({ onNavigate }) {
 
       {/* Top Dispatch Strip */}
       <div className="relative border-b border-white/10 bg-gradient-to-r from-[#0b2541] via-[#0c3046] to-[#0f766e]/40">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-5 py-7 sm:flex-row sm:items-center">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 py-7 sm:flex-row sm:items-center">
+
           <div className="flex items-center gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
               <span className="relative flex h-3 w-3">
@@ -58,46 +68,32 @@ export default function Footer({ onNavigate }) {
       </div>
 
       {/* Main Footer */}
-      <div className="relative mx-auto max-w-6xl px-5 pb-7 pt-14">
+      <div className="relative mx-auto max-w-7xl px-5 pb-7 pt-14">
 
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
 
           {/* Brand Column */}
           <div className="lg:col-span-4">
+
+            {/* Same Header Logo */}
             <button
               type="button"
               onClick={() => onNavigate('home')}
               className="group mb-5 flex items-center gap-3 text-left focus:outline-none"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal-400/30 bg-gradient-to-br from-[#0f766e] to-[#071b32] shadow-lg shadow-teal-900/20 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-orange-400/60">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 24V12L17 24V12"
-                    stroke="#ffffff"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M21 15L27 12L25 24L21 21"
-                    stroke="#f97316"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+             <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/30 bg-white/5 shadow-lg shadow-teal-950/30 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-orange-400/70">
+  <img
+    src="/images/logu.png"
+    alt="Nexora Logistics Logo"
+    className="block h-full w-full object-contain"
+  />
+</span>
 
               <span className="leading-none">
                 <span className="block text-xl font-extrabold tracking-tight text-white">
                   Nexora <span className="text-teal-400">Logistics</span>
                 </span>
+
                 <span className="mt-1.5 block font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">
                   Freight Command
                 </span>
@@ -114,11 +110,13 @@ export default function Footer({ onNavigate }) {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f97316]/10 text-lg text-[#f97316]">
                 ★
               </div>
+
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-extrabold text-white">4.9 / 5</span>
                   <span className="text-xs tracking-wider text-[#f97316]">★★★★★</span>
                 </div>
+
                 <p className="mt-0.5 text-[11px] text-slate-400">
                   340+ Carrier Reviews
                 </p>
@@ -126,20 +124,15 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          {/* Pages */}
+          {/* Quick Links */}
           <div className="lg:col-span-2">
             <h4 className="mb-5 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white">
               <span className="h-4 w-1 rounded-full bg-[#f97316]" />
-                   Links            </h4>
+              Quick Links
+            </h4>
 
             <ul className="space-y-3.5 text-sm">
-              {[
-                { id: 'home', label: 'Home' },
-                { id: 'services', label: 'Services' },
-                { id: 'book', label: 'Book a Load' },
-                { id: 'about', label: 'About Us' },
-                { id: 'contact', label: 'Contact' },
-              ].map((link) => (
+              {PAGE_LINKS.map((link) => (
                 <li key={link.id}>
                   <button
                     type="button"
@@ -189,14 +182,18 @@ export default function Footer({ onNavigate }) {
             </h4>
 
             <ul className="space-y-4 text-sm">
+
+              {/* Phone */}
               <li className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-400/10 text-teal-300">
                   ☎
                 </span>
+
                 <div>
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Call Us
                   </p>
+
                   <a
                     href="tel:+18005550194"
                     className="font-mono text-white transition hover:text-teal-300"
@@ -206,14 +203,17 @@ export default function Footer({ onNavigate }) {
                 </div>
               </li>
 
+              {/* Email */}
               <li className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-400/10 text-teal-300">
                   ✉
                 </span>
+
                 <div className="min-w-0">
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Email Us
                   </p>
+
                   <a
                     href="mailto:dispatch@nexoralogistics.com"
                     className="break-all text-slate-300 transition hover:text-teal-300"
@@ -223,14 +223,17 @@ export default function Footer({ onNavigate }) {
                 </div>
               </li>
 
+              {/* Location */}
               <li className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-400/10 text-teal-300">
                   ⌖
                 </span>
+
                 <div>
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                     Location
                   </p>
+
                   <p className="leading-relaxed text-slate-400">
                     420 Commerce Pkwy, Dallas, TX 75201
                   </p>
@@ -247,6 +250,7 @@ export default function Footer({ onNavigate }) {
 
         {/* Bottom Legal Bar */}
         <div className="flex flex-col items-start justify-between gap-4 pt-6 text-xs sm:flex-row sm:items-center">
+
           <span className="text-slate-500">
             © 2027 Nexora Logistics. All rights reserved.
           </span>
