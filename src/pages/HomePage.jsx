@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { saveSubmission } from '../lib/saveSubmission';
 
 const HERO_BG =
@@ -60,58 +59,122 @@ const PROCESS = [
   { step: '04', title: 'POD & Settlement', detail: 'Instant billing handoff to your factoring company or direct pay.' },
 ];
 
+
 const GALLERY = [
   {
-    src: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://d2uhsaoc6ysewq.cloudfront.net/50300/Dry-Van-Trailers-Vanguard-VXP-58273318.jpg',
     title: '53ft Dry Van Semi',
     meta: 'Dry Van OTR',
+    payload: 'Up to 45,000 lbs',
+    rate: '$2.15–$2.90/mi',
+    summary: 'Palletized retail, CPG, and general dry freight with sealed dock-to-dock tracking.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://miletruck.com/Heros/solutions/reefer.webp',
     title: 'Interstate Reefer Rig',
     meta: 'Cold Chain',
+    payload: '-20°F to +70°F',
+    rate: '$2.65–$3.50/mi',
+    summary: 'Temperature-controlled produce, dairy, and pharma loads with continuous reefer logs.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-    title: 'Distribution Yard Tractor',
-    meta: 'Staging & Dock',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
-    title: 'Container Chassis Hauler',
-    meta: 'Power Only',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1200&q=80',
-    title: 'Heavy Cargo Transport',
-    meta: 'Flatbed & Step',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1565891741441-64926e441838?auto=format&fit=crop&w=1200&q=80',
-    title: 'Fleet Linehaul Convoy',
-    meta: '48-State Fleet',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1591768793355-74d04bb6608f?auto=format&fit=crop&w=1200&q=80',
+    src: 'https://cdn.ebizautos.media/used-2024-hino-l6-26ftboxwliftgate-8869-22922806-9-640.jpg',
     title: '26ft Box Truck Unit',
     meta: 'Box Truck',
+    payload: 'Liftgate • 10k–14k lbs',
+    rate: '$1.85–$2.60/mi',
+    summary: 'Final-mile deliveries, store replenishments, and tight-dock regional lanes.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
-    title: 'Steel & Industrial Hauler',
+    src: 'https://avcargoteam.com/uploads/posts/2023-04/12-1.jpg',
+    title: 'Flatbed Cargo Hauler',
     meta: 'Flatbed',
+    payload: 'Up to 48,000 lbs',
+    rate: '$2.85–$3.95/mi',
+    summary: 'Open-deck steel coils, lumber bundles, crated machinery, and strap/chain freight.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80',
-    title: 'Express Pickup & Hotshot',
+    src: 'https://lirp.cdn-website.com/304d44d5/dms3rep/multi/opt/shutterstock_2389316797-640w.jpg',
+    title: 'Step Deck & Drop Deck',
+    meta: 'Step Deck',
+    payload: 'Up to 48,000 lbs • Ramps',
+    rate: '$3.10–$4.15/mi',
+    summary: 'Lower deck height for tall equipment, trusses, and roll-on industrial units.',
+  },
+  {
+    src: 'https://images.squarespace-cdn.com/content/v1/68de72498900d31e4b68ee41/7f1d269b-db6d-4233-9c07-9151e9b5c9e8/ChatGPT%2BImage%2BOct%2B3%2C%2B2025%2C%2B11_27_12%2BPM.png',
+    title: 'Cargo Van Express',
+    meta: 'Cargo Van',
+    payload: 'Up to 3,500 lbs',
+    rate: '$1.45–$2.10/mi',
+    summary: 'Hot-shot expedited parcels, AOG aviation parts, and same-day regional runs.',
+  },
+  {
+    src: 'https://www.bigteximages.com/base-models/36/302225/conversions/optimized.jpg',
+    title: '40ft Hotshot Gooseneck',
     meta: 'Hotshot',
+    payload: '14k–18k lbs • Oilfield',
+    rate: '$2.30–$3.20/mi',
+    summary: 'Fast-turn pipe, rig components, and direct-to-site flatbed/hotshot loads.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1200&q=80',
-    title: 'Night Corridor Sleeper',
-    meta: 'Team OTR',
+    src: 'https://images.contentstack.io/v3/assets/bltd6fbf0727eef6ef7/blt147812c13aeabcc8/increase_capacity_with_third-party_carriers.jpg',
+    title: 'Power Only Tractor',
+    meta: 'Power Only',
+    payload: 'Drop & Hook • Chassis',
+    rate: '$1.95–$2.75/mi',
+    summary: 'Pre-loaded trailers, port/rail container repositioning, and dedicated yard swaps.',
+  },
+  {
+    src: 'https://www.taxairnationwide.com/Content/files/content-images/Conestoga-Bottom.jpg',
+    title: 'Conestoga Rolling Tarp',
+    meta: 'Conestoga',
+    payload: 'Weather-Sealed Deck',
+    rate: '$3.00–$3.90/mi',
+    summary: 'Crane-side loading with full retractable tarp protection for sensitive cargo.',
+  },
+  {
+    src: 'https://buckinghamtransport.com/wp-content/uploads/2025/08/Fontaine-Renegade-Non-Stretch-Trailer-Photo-1.jpg',
+    title: 'Lowboy / RGN Heavy Haul',
+    meta: 'Lowboy / RGN',
+    payload: '80k+ lbs • Escort Ready',
+    rate: '$4.20–$6.50/mi',
+    summary: 'Detachable gooseneck transport for excavators, dozers, and oversized builds.',
+  },
+  {
+    src: 'https://www.trucks.nl/pictures/ad-7347872-e6f63f39bc9c0bc4/schuifzeil_oplegger_pacton_kooi_aap_stabler_steer_axle_2001_7347872-4.jpg?format=jpg&h=832&quality=70&w=1110',
+    title: 'Curtain Side / Tautliner',
+    meta: 'Curtain Side',
+    payload: 'Side-Load • Up to 45k lbs',
+    rate: '$2.70–$3.60/mi',
+    summary: 'Rapid forklift access from either side with enclosed weather protection.',
+  },
+  {
+    src: 'https://northtexasprime.com/grava.jpeg',
+    title: 'Dump Truck & Bulk',
+    meta: 'Dump / Hopper',
+    payload: 'Aggregate & Grain',
+    rate: '$2.60–$3.80/mi',
+    summary: 'End-dump and belly-dump hauls for gravel, asphalt, demolition, and ag bulk.',
+  },
+  {
+    src: 'https://www.trucknews.com/wp-content/uploads/2021/11/TN-Liquid-Tanks-1-credit-Park-1024x683.jpg',
+    title: 'Tanker & Liquid Bulk',
+    meta: 'Tanker',
+    payload: 'Food-Grade & Industrial',
+    rate: '$3.10–$4.40/mi',
+    summary: 'Baffled and smooth-bore tank moves with washout and seal verification.',
+  },
+  {
+    src: 'https://www.allstatetostateautotransport.com/public/icons/The-Best-Way-to-Transport-a-Car.png',
+    title: 'Auto Carrier / Car Hauler',
+    meta: 'Auto Hauler',
+    payload: '7–9 Vehicles • Enclosed/Open',
+    rate: '$2.40–$3.60/mi',
+    summary: 'Dealership transfers, auction runs, and high-value enclosed vehicle lanes.',
   },
 ];
+
 
 const REVIEWS = [
   {
@@ -192,8 +255,132 @@ const DISPATCH_CALL_GALLERY = [
   },
 ];
 
+const FLEET_UNITS = [
+  {
+    id: 'dry-van',
+    name: '53ft Dry Van',
+    plate: 'NX-5300-DV',
+    lane: 'DAL → ATL',
+    distance: '781 mi',
+    rpm: '$2.78/mi',
+    gross: '$2,171',
+    payload: '45,000 lbs',
+    tag: 'High Demand',
+    bodyStyle: 'van',
+  },
+  {
+    id: 'reefer',
+    name: 'Reefer Cold Chain',
+    plate: 'NX-5310-RF',
+    lane: 'CHI → LAX',
+    distance: '2,015 mi',
+    rpm: '$3.35/mi',
+    gross: '$6,750',
+    payload: '-10°F • 42k lbs',
+    tag: 'Priority',
+    bodyStyle: 'reefer',
+  },
+  {
+    id: 'flatbed',
+    name: '48ft Flatbed',
+    plate: 'NX-4800-FB',
+    lane: 'HOU → PHX',
+    distance: '1,175 mi',
+    rpm: '$3.45/mi',
+    gross: '$4,054',
+    payload: '48,000 lbs',
+    tag: 'Open',
+    bodyStyle: 'flatbed',
+  },
+  {
+    id: 'box-truck',
+    name: '26ft Box Truck',
+    plate: 'NX-2600-BX',
+    lane: 'ORD → DTW',
+    distance: '283 mi',
+    rpm: '$2.35/mi',
+    gross: '$665',
+    payload: 'Liftgate • 10k lbs',
+    tag: 'Dedicated',
+    bodyStyle: 'box',
+  },
+  {
+    id: 'power-only',
+    name: 'Power Only',
+    plate: 'NX-0091-PO',
+    lane: 'SAV → MEM',
+    distance: '528 mi',
+    rpm: '$2.42/mi',
+    gross: '$1,278',
+    payload: 'Drop & Hook',
+    tag: 'Fast Turn',
+    bodyStyle: 'tractor',
+  },
+];
+
+const CYCLE_MS = 3800;
+
 const fieldCls =
   'w-full rounded-xl border border-white/10 bg-[#071b32] px-3.5 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#14b8a6] focus:ring-2 focus:ring-[#14b8a6]/15';
+
+function TruckSilhouette({ kind, className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 220 72"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M211 49L220 44V58L211 54V49Z" fill="#fdba74" fillOpacity="0.55" />
+      <path
+        d="M154 24H184C191 24 196 28 200 35L211 49C213 52 213 56 211 58H154V24Z"
+        fill="currentColor"
+        fillOpacity="0.95"
+      />
+      <path d="M174 30H188L196 42H174V30Z" fill="#071b32" fillOpacity="0.65" />
+
+      {kind === 'flatbed' ? (
+        <>
+          <rect x="10" y="48" width="140" height="8" rx="2" fill="currentColor" />
+          <rect x="24" y="34" width="46" height="14" rx="2" fill="currentColor" fillOpacity="0.55" />
+          <rect x="78" y="28" width="58" height="20" rx="2" fill="currentColor" fillOpacity="0.72" />
+        </>
+      ) : kind === 'box' ? (
+        <rect x="52" y="20" width="98" height="38" rx="5" fill="currentColor" fillOpacity="0.86" />
+      ) : kind === 'tractor' ? (
+        <rect x="126" y="46" width="28" height="10" rx="2" fill="currentColor" fillOpacity="0.55" />
+      ) : (
+        <rect x="10" y="14" width="140" height="44" rx="6" fill="currentColor" fillOpacity="0.88" />
+      )}
+
+      {kind === 'reefer' && (
+        <g stroke="#071b32" strokeOpacity="0.35" strokeWidth="2">
+          <line x1="34" y1="18" x2="34" y2="54" />
+          <line x1="58" y1="18" x2="58" y2="54" />
+          <line x1="82" y1="18" x2="82" y2="54" />
+          <line x1="106" y1="18" x2="106" y2="54" />
+          <line x1="130" y1="18" x2="130" y2="54" />
+        </g>
+      )}
+      {kind === 'van' && (
+        <g stroke="#071b32" strokeOpacity="0.25" strokeWidth="1.5">
+          <line x1="14" y1="26" x2="146" y2="26" />
+          <line x1="14" y1="38" x2="146" y2="38" />
+        </g>
+      )}
+
+      {[38, 66, 126, 174, 198].map((cx) =>
+        (kind === 'box' && cx < 60) || (kind === 'tractor' && cx < 130) ? null : (
+          <g key={cx}>
+            <circle cx={cx} cy="58" r="10" fill="#071b32" stroke="currentColor" strokeWidth="2.5" />
+            <circle cx={cx} cy="58" r="3.8" fill="currentColor" fillOpacity="0.85" />
+          </g>
+        )
+      )}
+    </svg>
+  );
+}
 
 function GoogleBadge({ compact = false }) {
   return (
@@ -228,6 +415,11 @@ export default function HomePage({ onNavigate }) {
   const [lightbox, setLightbox] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const [submittedRef, setSubmittedRef] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [progressLabel, setProgressLabel] = useState('');
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   const [submission, setSubmission] = useState({
     company: '',
@@ -241,41 +433,86 @@ export default function HomePage({ onNavigate }) {
     notes: '',
   });
 
- 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % FLEET_UNITS.length);
+    }, CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, [paused]);
 
-  try {
-    const ref = await saveSubmission({
-      type: 'dispatch',
-      data: submission,
-      status: 'New'
-    });
+  const unit = FLEET_UNITS[activeIdx];
 
-    setSubmittedRef(ref);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
 
-    setSubmission({
-      company: '',
-      contactName: '',
-      phone: '',
-      email: '',
-      mcNumber: '',
-      equipment: 'Dry Van',
-      origin: '',
-      destination: '',
-      notes: '',
-    });
+    setIsSubmitting(true);
+    setSubmittedRef('');
+    setProgress(15);
+    setProgressLabel('Validating load details...');
 
-  } catch (error) {
-    console.error('Dispatch submission error:', error);
-    alert('Unable to submit. Please try again.');
-  }
-};
+    let stepTimer;
+    let midTimer;
 
+    try {
+      stepTimer = setTimeout(() => {
+        setProgress(45);
+        setProgressLabel('Routing to dispatch desk...');
+      }, 180);
+
+      midTimer = setTimeout(() => {
+        setProgress(75);
+        setProgressLabel('Saving submission...');
+      }, 420);
+
+      const ref = await saveSubmission({
+        type: 'dispatch',
+        data: submission,
+        status: 'New',
+      });
+
+      clearTimeout(stepTimer);
+      clearTimeout(midTimer);
+
+      setProgress(100);
+      setProgressLabel('Submitted');
+      setSubmittedRef(ref);
+
+      setSubmission({
+        company: '',
+        contactName: '',
+        phone: '',
+        email: '',
+        mcNumber: '',
+        equipment: 'Dry Van',
+        origin: '',
+        destination: '',
+        notes: '',
+      });
+
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setProgress(0);
+        setProgressLabel('');
+      }, 1200);
+    } catch (error) {
+      clearTimeout(stepTimer);
+      clearTimeout(midTimer);
+      console.error('Dispatch submission error:', error);
+      setProgress(0);
+      setProgressLabel('');
+      setIsSubmitting(false);
+      alert('Unable to submit. Please try again.');
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#071b32] text-slate-100">
 
+
+
+    
+    <div className="min-h-screen bg-[#071b32] text-slate-100">
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden border-b border-white/10">
         <img
@@ -293,8 +530,7 @@ const handleSubmit = async (e) => {
           <div className="absolute -bottom-48 -left-32 h-[450px] w-[450px] rotate-45 bg-[#0f766e]/10" />
         </div>
 
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 md:px-0 py-16 lg:grid-cols-12 lg:py-24">
-
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 py-16 md:px-0 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-7">
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#14b8a6]/40 bg-[#0f766e]/20 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#99f6e4] backdrop-blur-sm">
@@ -346,6 +582,7 @@ const handleSubmit = async (e) => {
           </div>
 
           {/* DISPATCH FORM */}
+         {/* DISPATCH FORM */}
           <div id="submit-load" className="lg:col-span-5">
             <form
               onSubmit={handleSubmit}
@@ -365,14 +602,6 @@ const handleSubmit = async (e) => {
                   ~15m callback
                 </span>
               </div>
-
-              {submittedRef && (
-                <div className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200">
-                  Logged under{' '}
-                  <span className="font-mono font-bold text-white">{submittedRef}</span>.
-                  Dispatcher notified.
-                </div>
-              )}
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
@@ -458,11 +687,41 @@ const handleSubmit = async (e) => {
                 />
               </div>
 
+              {(isSubmitting || progress > 0) && (
+                <div className="mt-4" aria-live="polite">
+                  <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-[#99f6e4]">
+                    <span>{progressLabel || 'Submitting...'}</span>
+                    <span className="font-mono">{progress}%</span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progress}
+                    className="h-2 w-full overflow-hidden rounded-full bg-white/10"
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#14b8a6] to-[#f97316] transition-all duration-300 ease-out"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {submittedRef && (
+                <div className="mt-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200">
+                  Logged under{' '}
+                  <span className="font-mono font-bold text-white">{submittedRef}</span>.
+                  Dispatcher notified.
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="mt-4 w-full rounded-xl bg-[#f97316] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-950/20 transition hover:bg-[#ea580c]"
+                disabled={isSubmitting}
+                className="mt-4 w-full rounded-xl bg-[#f97316] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-950/20 transition hover:bg-[#ea580c] disabled:cursor-not-allowed disabled:opacity-70"
               >
-                Submit to Dispatch Desk
+                {isSubmitting ? `Submitting (${progress}%)...` : 'Submit to Dispatch Desk'}
               </button>
             </form>
           </div>
@@ -490,6 +749,8 @@ const handleSubmit = async (e) => {
           ))}
         </div>
       </section>
+
+
 
       {/* CORE SERVICES */}
       <section className="bg-[#f5f8fc] py-20 text-slate-900">
@@ -623,54 +884,285 @@ const handleSubmit = async (e) => {
       </section>
 
       {/* TRUCK GALLERY */}
-      <section className="bg-[#f5f8fc] py-20 text-slate-900">
+   {/* TRUCK GALLERY — 3-COLUMN PORTFOLIO WITH LOAD SPECS */}
+     <section className="border-y border-[#dce7ed] bg-white py-20 text-slate-900">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="mb-12 flex flex-col justify-between gap-4 border-b border-[#e5edf2] pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0f766e]">
-                Truck Gallery ({GALLERY.length} Units)
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0f766e]">
+                Equipment &amp; Load Portfolio
               </p>
-
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#071b32]">
-                Every truck class we dispatch.
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#071b32] sm:text-4xl">
+                Every truck &amp; load class we dispatch.
               </h2>
-
               <div className="mt-4 h-1 w-16 rounded-full bg-[#f97316]" />
             </div>
 
-            <span className="text-xs font-medium text-slate-500">
-              Click any truck frame to expand
+            <span className="text-xs font-semibold text-slate-500">
+              {GALLERY.length} units • Click any card to inspect
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {GALLERY.map((photo) => (
               <button
                 key={photo.title}
                 type="button"
                 onClick={() => setLightbox(photo)}
-                className="group relative h-56 overflow-hidden rounded-2xl bg-[#071b32] text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-[#14b8a6]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#dce7ed] bg-[#071b32] text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0f766e] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#14b8a6]"
               >
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071b32] via-[#071b32]/20 to-transparent" />
-
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#14b8a6]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#051324]">
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85';
+                    }}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <span className="absolute left-3.5 top-3.5 rounded-md bg-[#071b32]/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5eead4] backdrop-blur-sm">
                     {photo.meta}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-base font-extrabold leading-snug text-white transition-colors group-hover:text-[#99f6e4]">
+                        {photo.title}
+                      </h3>
+                      <span className="shrink-0 rounded-md bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold text-[#f97316]">
+                        {photo.rate}
+                      </span>
+                    </div>
+
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-300">
+                      {photo.summary}
+                    </p>
                   </div>
 
-                  <div className="mt-1 text-sm font-bold leading-snug">{photo.title}</div>
+                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5 text-[11px]">
+                    <span className="font-medium text-slate-400">
+                      {photo.payload}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#5eead4] transition-colors group-hover:text-[#f97316]">
+                      Quote Load
+                      <span className="transition-transform duration-300 group-hover:translate-x-0.5">
+                        →
+                      </span>
+                    </span>
+                  </div>
                 </div>
               </button>
             ))}
           </div>
         </div>
       </section>
+      
+
+
+<section className="relative overflow-hidden border-t border-white/10 bg-[#06182c] py-20 text-white">
+<style>{`
+  @keyframes nxTruckMove {
+    0% { transform: translateX(-115%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(115%); opacity: 0; }
+  }
+  @keyframes nxRoad {
+    from { background-position: 0 0; }
+    to { background-position: -160px 0; }
+  }
+  @keyframes nxBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .nx-truck-move {
+    will-change: transform, opacity;
+    animation: nxTruckMove 5.8s linear infinite;
+  }
+  .nx-road {
+    will-change: background-position;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.28) 0 24px,
+      transparent 24px 48px
+    );
+    animation: nxRoad 1.8s linear infinite;
+  }
+  .nx-bar {
+    transform-origin: left center;
+    animation: nxBar ${CYCLE_MS}ms linear forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nx-truck-move, .nx-road, .nx-bar { animation: none !important; }
+  }
+`}</style>
+
+      {/* Subtle Ambient Glow */}
+      <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-teal-500/15 blur-[110px]" />
+      <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-orange-500/10 blur-[110px]" />
+
+      <div className="relative mx-auto max-w-6xl px-5">
+        {/* Section Heading */}
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-teal-300">
+              Live Fleet Command
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Equipment rotating on <span className="text-teal-300">active lanes.</span>
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate?.('book')}
+            className="inline-flex items-center gap-2 self-start rounded-lg bg-[#f97316] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-orange-950/30 transition hover:-translate-y-0.5 hover:bg-[#ea580c] sm:self-auto"
+          >
+            Book {unit.name} <span>→</span>
+          </button>
+        </div>
+
+        {/* Balanced 2-Column Glass Grid */}
+        <div
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {/* Left: Clean Equipment Selector List */}
+          <div className="flex flex-col gap-2.5 lg:col-span-5">
+            {FLEET_UNITS.map((item, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`group flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition ${
+                    isActive
+                      ? 'border-teal-400/50 bg-[#0b2a43]/90 shadow-lg shadow-black/25'
+                      : 'border-white/10 bg-[#092036]/60 hover:border-white/25 hover:bg-[#0b263d]/70'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          isActive ? 'bg-[#f97316]' : 'bg-white/20 group-hover:bg-teal-400/60'
+                        }`}
+                      />
+                      <span className={`text-sm font-bold ${isActive ? 'text-white' : 'text-slate-300'}`}>
+                        {item.name}
+                      </span>
+                    </div>
+                    <span className="mt-0.5 block pl-4 font-mono text-[11px] text-slate-400">
+                      {item.lane} • {item.payload}
+                    </span>
+                  </div>
+
+                  <div className="text-right">
+                    <span className={`block font-mono text-sm font-extrabold ${isActive ? 'text-teal-300' : 'text-slate-300'}`}>
+                      {item.rpm}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#fdba74]">
+                      {item.tag}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Sleek Moving Truck Glass Display */}
+          <div className="lg:col-span-7">
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-teal-400/20 bg-gradient-to-br from-[#0b2a43]/85 via-[#092238]/85 to-[#071b32]/95 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-7">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-300/60 to-transparent" />
+
+              {/* Top Row */}
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-teal-300">
+                    {unit.plate} • {unit.tag}
+                  </span>
+                  <h3 className="mt-1 text-2xl font-extrabold text-white">
+                    {unit.name}
+                  </h3>
+                </div>
+
+                <div className="rounded-lg border border-white/15 bg-[#06182c]/70 px-3 py-1.5 text-right font-mono">
+                  <div className="text-xs font-bold text-[#fdba74]">{unit.lane}</div>
+                  <div className="text-[10px] text-slate-400">{unit.distance}</div>
+                </div>
+              </div>
+
+              {/* Moving Truck Stage */}
+              <div className="relative my-7 h-28 overflow-hidden rounded-xl border border-white/10 bg-[#051424]/80">
+                <div className="pointer-events-none absolute inset-x-0 top-6 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 top-12 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+                <div
+                  key={unit.id}
+                  className="nx-truck-move absolute inset-x-0 bottom-3.5 flex justify-center"
+                >
+                  <TruckSilhouette
+                    kind={unit.bodyStyle}
+                    className="h-16 w-60 text-teal-300 drop-shadow-[0_8px_16px_rgba(45,212,191,0.35)]"
+                  />
+                </div>
+
+                <div className="nx-road absolute inset-x-0 bottom-2 h-[2px] opacity-65" />
+              </div>
+
+              {/* Bottom Telemetry Row */}
+              <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-5">
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Payload
+                  </span>
+                  <span className="mt-0.5 block font-mono text-sm font-bold text-white">
+                    {unit.payload}
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Est. Gross
+                  </span>
+                  <span className="mt-0.5 block font-mono text-sm font-bold tabular-nums text-white">
+                    {unit.gross}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Target Rate
+                  </span>
+                  <span className="mt-0.5 block font-mono text-base font-extrabold tabular-nums text-[#f97316]">
+                    {unit.rpm}
+                  </span>
+                </div>
+              </div>
+
+              {/* Auto-cycle Progress Bar */}
+              {!paused && (
+                <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/10">
+                  <div
+                    key={unit.id}
+                    className="nx-bar h-full bg-gradient-to-r from-teal-400 to-[#f97316]"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+     
 
       {/* REVIEWS */}
       <section className="border-y border-[#dce7ed] bg-white py-20 text-slate-900">
@@ -786,36 +1278,28 @@ const handleSubmit = async (e) => {
             </h2>
 
             <div className="mt-4 h-1 w-16 rounded-full bg-[#f97316]" />
-
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Clear terms on contracts, equipment support, claims, and onboarding.
-            </p>
           </div>
 
-          <div className="overflow-hidden divide-y divide-[#e5edf2] rounded-2xl border border-[#dce7ed] bg-white lg:col-span-7">
+          <div className="space-y-3 lg:col-span-7">
             {FAQS.map((item, idx) => {
-              const open = openFaq === idx;
-
+              const isOpen = openFaq === idx;
               return (
-                <div key={item.q}>
+                <div
+                  key={item.q}
+                  className="overflow-hidden rounded-2xl border border-[#dce7ed] bg-white shadow-sm"
+                >
                   <button
                     type="button"
-                    onClick={() => setOpenFaq(open ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-sm font-bold text-[#071b32] transition hover:bg-[#f5f8fc]"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="flex w-full items-center justify-between px-6 py-4 text-left font-bold text-[#071b32]"
                   >
                     <span>{item.q}</span>
-
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-base transition ${
-                      open
-                        ? 'bg-[#0f766e] text-white'
-                        : 'bg-[#0f766e]/10 text-[#0f766e]'
-                    }`}>
-                      {open ? '−' : '+'}
+                    <span className="ml-4 font-mono text-lg text-[#0f766e]">
+                      {isOpen ? '−' : '+'}
                     </span>
                   </button>
-
-                  {open && (
-                    <div className="px-5 pb-5 text-sm leading-relaxed text-slate-600">
+                  {isOpen && (
+                    <div className="border-t border-[#e5edf2] px-6 py-4 text-sm leading-relaxed text-slate-600">
                       {item.a}
                     </div>
                   )}
@@ -829,34 +1313,29 @@ const handleSubmit = async (e) => {
       {/* LIGHTBOX */}
       {lightbox && (
         <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020b16]/85 p-4 backdrop-blur-sm"
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020b16]/90 p-4 backdrop-blur-md"
         >
           <div
+            className="w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#071b32] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl overflow-hidden rounded-2xl border border-[#14b8a6]/30 bg-[#071b32] shadow-2xl"
           >
             <img
               src={lightbox.src}
               alt={lightbox.title}
-              className="max-h-[72vh] w-full object-cover"
+              className="max-h-[75vh] w-full object-cover"
             />
-
-            <div className="flex items-center justify-between gap-4 px-5 py-4">
+            <div className="flex items-center justify-between px-5 py-4">
               <div>
-                <div className="text-xs font-semibold uppercase text-[#14b8a6]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#14b8a6]">
                   {lightbox.meta}
                 </div>
-
-                <div className="mt-1 text-base font-bold text-white">
-                  {lightbox.title}
-                </div>
+                <div className="text-base font-bold text-white">{lightbox.title}</div>
               </div>
-
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
-                className="rounded-xl bg-[#f97316] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#ea580c]"
+                className="rounded-lg bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20"
               >
                 Close
               </button>

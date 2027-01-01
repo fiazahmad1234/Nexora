@@ -1,4 +1,3 @@
-
 import React, { useState, useMemo } from 'react';
 import { saveSubmission } from '../lib/saveSubmission';
 
@@ -38,6 +37,9 @@ export default function BookLoadPage({ onNotify }) {
   const [form, setForm] = useState(initialForm);
   const [bookings, setBookings] = useState([]);
   const [submitting, setSubmitting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [progressLabel, setProgressLabel] = useState('');
+  const [submittedRef, setSubmittedRef] = useState('');
 
   const rpm = RATES_PER_MILE[form.equip] || 2.15;
 
@@ -78,8 +80,24 @@ export default function BookLoadPage({ onNotify }) {
     }
 
     setSubmitting(true);
+    setSubmittedRef('');
+    setProgress(15);
+    setProgressLabel('Validating booking details...');
+
+    let stepTimer;
+    let midTimer;
 
     try {
+      stepTimer = setTimeout(() => {
+        setProgress(45);
+        setProgressLabel('Calculating lane rate...');
+      }, 180);
+
+      midTimer = setTimeout(() => {
+        setProgress(75);
+        setProgressLabel('Saving load booking...');
+      }, 420);
+
       const referenceId = await saveSubmission({
         type: 'booking',
         data: {
@@ -93,6 +111,13 @@ export default function BookLoadPage({ onNotify }) {
         },
         status: 'Pending Dispatch',
       });
+
+      clearTimeout(stepTimer);
+      clearTimeout(midTimer);
+
+      setProgress(100);
+      setProgressLabel('Submitted');
+      setSubmittedRef(referenceId);
 
       const newBooking = {
         id: referenceId,
@@ -109,15 +134,24 @@ export default function BookLoadPage({ onNotify }) {
 
       notify(`Load ${referenceId} submitted successfully!`, 'success');
 
+      setTimeout(() => {
+        setSubmitting(false);
+        setProgress(0);
+        setProgressLabel('');
+      }, 1200);
     } catch (error) {
+      clearTimeout(stepTimer);
+      clearTimeout(midTimer);
       console.error('Booking submission error:', error);
+
+      setProgress(0);
+      setProgressLabel('');
+      setSubmitting(false);
 
       notify(
         error?.message || 'Booking failed. Please check your Supabase connection and try again.',
         'error'
       );
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -285,13 +319,44 @@ export default function BookLoadPage({ onNotify }) {
                 />
               </div>
 
+              {(submitting || progress > 0) && (
+                <div className="sm:col-span-2" aria-live="polite">
+                  <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-[#0f766e]">
+                    <span>{progressLabel || 'Submitting...'}</span>
+                    <span className="font-mono">{progress}%</span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progress}
+                    className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#0f766e] to-[#f97316] transition-all duration-300 ease-out"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {submittedRef && (
+                <div className="sm:col-span-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">
+                  Load{' '}
+                  <span className="font-mono font-bold text-[#0b1f33]">
+                    {submittedRef}
+                  </span>{' '}
+                  submitted successfully! Pending dispatch review.
+                </div>
+              )}
+
               <div className="sm:col-span-2">
                 <button
                   type="submit"
                   disabled={submitting}
                   className="w-full rounded-lg bg-[#0f766e] py-3 text-sm font-semibold text-white transition hover:bg-[#0d9488] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {submitting ? 'Submitting Booking...' : 'Submit Load Booking'}
+                  {submitting ? `Submitting (${progress}%)...` : 'Submit Load Booking'}
                 </button>
               </div>
             </form>

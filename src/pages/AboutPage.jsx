@@ -65,8 +65,8 @@ export default function AboutPage({ onNavigate }) {
             </h1>
 
             <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-slate-200 sm:text-base lg:mx-0 lg:text-lg">
-              Built by logistics specialists committed to transparency,
-              strong rates, and dependable freight movement.
+              Built by logistics specialists committed to transparency,               strong rates, and dependable freight movement.
+
             </p>
 
             <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-orange-500 lg:mx-0" />

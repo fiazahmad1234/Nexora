@@ -2,58 +2,38 @@
 import React, { useState, useMemo } from 'react';
 
 const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85';
+  'https://www.tslogisticsgrp.com/hs-fs/hubfs/AI-Generated%20Media/Images/A%20clip%20of%20a%20class%208%20truck%20with%20a%2053%20dry%20van%20trailer%20driving%20down%20the%20highway-1.png?name=A+clip+of+a+class+8+truck+with+a+53+dry+van+trailer+driving+down+the+highway-1.png&width=1024';
 
 const EQUIPMENT_LIST = [
   {
-    code: 'DV-53',
-    category: 'van',
-    title: 'Dry Van (53ft)',
-    dispatchFee: '5% / load (or $225/wk)',
-    marketRpm: '$2.15 – $2.90 / mi',
-    payload: 'Up to 45,000 lbs',
-    image: 'https://www.ykfreight.com/media/cke_uploads/2025/11/07/alabama-dry-van-freight-photo.webp',
-    desc: 'High-volume general and palletized freight across regional and OTR lanes with minimal deadhead.',
+    code: 'SP-01',
+    category: 'light',
+    title: 'Sprinter Van',
+    dispatchFee: '6% / load (or $165/wk)',
+    marketRpm: '$1.35 – $1.95 / mi',
+    payload: 'Up to 3,000 lbs',
+    image: 'https://www.katzg.com/assets/img/features-2.jpg',
+    desc: 'Expedited small freight, urgent parts, medical supplies, and direct delivery services.'
   },
   {
-    code: 'RF-53',
-    category: 'van',
-    title: 'Reefer / Cold Chain (53ft)',
-    dispatchFee: '5% / load (or $265/wk)',
-    marketRpm: '$2.65 – $3.50 / mi',
-    payload: '-20°F to +70°F • Food & Pharma',
-    image: 'https://www.girleylegacytrucking.com/equipment-reefer.jpg',
-    desc: 'Temperature-controlled freight with strict appointment tracking, lumper logs, and detention claims.',
-  },
-  {
-    code: 'FB-48',
-    category: 'specialized',
-    title: 'Flatbed (48ft / 53ft)',
-    dispatchFee: '6% / load (or $285/wk)',
-    marketRpm: '$2.85 – $3.95 / mi',
-    payload: 'Up to 48,000 lbs • Steel & Lumber',
-    image: 'https://nelson-homes.com/media/images/DSC_0061-2_iKTfaPr.2e16d0ba.fill-1920x1080.jpg',
-    desc: 'Open-deck freight with tarp pay, chain/binder load matching, and route-specific rate negotiation.',
-  },
-  {
-    code: 'SD-53',
-    category: 'specialized',
-    title: 'Step Deck / Drop Deck',
-    dispatchFee: '6% / load (or $295/wk)',
-    marketRpm: '$3.05 – $4.15 / mi',
-    payload: 'Tall Machinery & Equipment',
-    image: 'https://lectura.press/media-storage/press_releases/1%28346%29.jpg',
-    desc: 'Lower deck height for oversized industrial units, lifts, and roll-on cargo with permit coordination.',
+    code: 'CV-01',
+    category: 'light',
+    title: 'Cargo Van Express',
+    dispatchFee: '6% / load (or $175/wk)',
+    marketRpm: '$1.45 – $2.10 / mi',
+    payload: 'Up to 3,500 lbs',
+    image: 'https://rentingamma.com/assets/img/vehicles/furgoneta.png',
+    desc: 'Expedited parcels, business deliveries, auto parts, and same-day regional freight.'
   },
   {
     code: 'BX-26',
     category: 'light',
-    title: 'Box Truck (26ft Liftgate)',
+    title: 'Box Truck / Straight Truck (26ft)',
     dispatchFee: '6% / load (or $195/wk)',
     marketRpm: '$1.85 – $2.60 / mi',
-    payload: 'Up to 10,000 lbs • Pallet Jack',
-    image: 'https://www.monarchtruck.com/sites/default/files/products/H1485rear.jpg',
-    desc: 'Dedicated metro, final-mile, and 300-mile regional lanes with liftgate and inside-delivery pay.',
+    payload: 'Up to 10,000 lbs',
+    image: 'https://www.americanfleetexchange.com/cdn/shop/files/IMG_2199_1200x1200.jpg?v=1721693506',
+    desc: 'Dedicated metro, final-mile, and regional freight with liftgate and inside-delivery options.'
   },
   {
     code: 'HS-40',
@@ -62,8 +42,38 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $215/wk)',
     marketRpm: '$2.30 – $3.20 / mi',
     payload: 'Partial & Full Express Loads',
-    image: 'https://s3.amazonaws.com/freightrun.filesystem.public/image/Commercial%20Hot%20Shot%20Trucking%20Equipment%20Setup.jpg',
-    desc: 'Time-critical oilfield, auto, and construction freight matched for fast turnaround and strong margins.',
+    image: 'https://static.wixstatic.com/media/31698f_b0209de8e0b441009b96b509e8e4be33~mv2.png/v1/fill/w_1024%2Ch_1024%2Cal_c%2Cq_90%2Cenc_auto/31698f_b0209de8e0b441009b96b509e8e4be33~mv2.png',
+    desc: 'Time-critical oilfield, auto, and construction freight with fast turnaround.'
+  },
+  {
+    code: 'DT-01',
+    category: 'specialized',
+    title: 'Dump Truck',
+    dispatchFee: '7% / load (custom quote)',
+    marketRpm: 'Custom local / regional rates',
+    payload: 'Dirt, Gravel, Sand & Aggregates',
+    image: 'https://cdn.rushenterprises.com/inventory/unit/1733500/1733591-std.jpg',
+    desc: 'Construction materials, gravel, sand, demolition waste, and local hauling projects.'
+  },
+  {
+    code: 'DV-53',
+    category: 'van',
+    title: 'Dry Van (53ft)',
+    dispatchFee: '5% / load (or $225/wk)',
+    marketRpm: '$2.15 – $2.90 / mi',
+    payload: 'Up to 45,000 lbs',
+    image: 'https://global-uploads.webflow.com/5f6e2f87a1af80423efc65a0/5fecb0a52221c999e0e28853_iStock-982284972.jpeg',
+    desc: 'High-volume general and palletized freight across regional and OTR lanes.'
+  },
+  {
+    code: 'RF-53',
+    category: 'van',
+    title: 'Reefer / Cold Chain (53ft)',
+    dispatchFee: '5% / load (or $265/wk)',
+    marketRpm: '$2.65 – $3.50 / mi',
+    payload: '-20°F to +70°F • Food & Pharma',
+    image: 'https://miletruck.com/Heros/solutions/reefer.webp',
+    desc: 'Temperature-controlled freight with appointment tracking, lumper logs, and detention claims.'
   },
   {
     code: 'PO-00',
@@ -72,8 +82,18 @@ const EQUIPMENT_LIST = [
     dispatchFee: '5% / load (or $230/wk)',
     marketRpm: '$1.95 – $2.75 / mi',
     payload: 'Drop-and-Hook Trailer Moves',
-    image: 'https://www.girleylegacytrucking.com/equipment-reefer.jpg',
-    desc: 'Pre-loaded trailer relays, DC shuttles, and intermodal moves designed to maximize daily hours.',
+    image: 'https://images.contentstack.io/v3/assets/bltd6fbf0727eef6ef7/bltbf61f7c76524c80c/605de7ffdfb49b0f38b4bc2b/schneider_power_only_hero.jpg',
+    desc: 'Pre-loaded trailer relays, DC shuttles, and intermodal moves.'
+  },
+  {
+    code: 'FB-48',
+    category: 'specialized',
+    title: 'Flatbed (48ft / 53ft)',
+    dispatchFee: '6% / load (or $285/wk)',
+    marketRpm: '$2.85 – $3.95 / mi',
+    payload: 'Up to 48,000 lbs • Steel & Lumber',
+    image: 'https://lirp.cdn-website.com/455af3b8/dms3rep/multi/opt/iStock-482147526-1920w.jpg',
+    desc: 'Open-deck freight with tarp pay, chain/binder load matching, and rate negotiation.'
   },
   {
     code: 'CN-53',
@@ -82,8 +102,48 @@ const EQUIPMENT_LIST = [
     dispatchFee: '6% / load (or $300/wk)',
     marketRpm: '$3.00 – $3.90 / mi',
     payload: 'Weather-Sensitive Cargo',
-    image: 'https://carmeco.com/images/truck.jpg',
-    desc: 'Enclosed flatbed flexibility with fast loading/unloading and premium weather-protected rates.',
+    image: 'https://lirp.cdn-website.com/c9ccb78d/dms3rep/multi/opt/img-3-1920w.jpg',
+    desc: 'Enclosed flatbed flexibility for weather-protected freight.'
+  },
+  {
+    code: 'SD-53',
+    category: 'specialized',
+    title: 'Step Deck / Drop Deck',
+    dispatchFee: '6% / load (or $295/wk)',
+    marketRpm: '$3.05 – $4.15 / mi',
+    payload: 'Tall Machinery & Equipment',
+    image: 'https://cdn.prod.website-files.com/65e64d38b2c210a3baeab3ee/66423cd6dc1e2073ded60f1e_step%20deck%20slide%201.webp',
+    desc: 'Lower deck height for oversized industrial units and machinery.'
+  },
+  {
+    code: 'TK-53',
+    category: 'specialized',
+    title: 'Tanker Truck',
+    dispatchFee: '7% / load (custom quote)',
+    marketRpm: '$3.00 – $4.50 / mi',
+    payload: 'Liquid & Bulk Materials',
+    image: 'https://images.squarespace-cdn.com/content/v1/623b572ac9761d2608d13053/98c7fb81-cf61-4c9f-b434-8f2de2b00c04/45.png',
+    desc: 'Liquid freight, food-grade products, fuel, and approved bulk tanker transportation.'
+  },
+  {
+    code: 'CH-01',
+    category: 'specialized',
+    title: 'Car Hauler / Auto Transport',
+    dispatchFee: '7% / load (custom quote)',
+    marketRpm: '$2.50 – $4.00 / mi',
+    payload: 'Multiple Vehicles',
+  image: 'https://www.allstatetostateautotransport.com/public/icons/The-Best-Way-to-Transport-a-Car.png',
+    desc: 'Vehicle transportation, dealership transfers, auction pickups, and multi-car loads.'
+  },
+  {
+    code: 'LV-01',
+    category: 'specialized',
+    title: 'Livestock Hauler',
+    dispatchFee: '7% / load (custom quote)',
+    marketRpm: '$3.00 – $4.50 / mi',
+    payload: 'Livestock & Agricultural Freight',
+    image: 'https://eu-images.contentstack.com/v3/assets/blt4175b16074920322/blt27dba062550c60f9/68c32b2c9579860a4cf6f764/livestock_transport_hauler_truck_-Getty_Images.jpeg',
+    desc: 'Specialized livestock transportation with animal-care and route coordination.'
   },
   {
     code: 'RG-00',
@@ -92,16 +152,19 @@ const EQUIPMENT_LIST = [
     dispatchFee: '7% / load (custom quote)',
     marketRpm: '$4.20+ / mi',
     payload: 'Heavy Earthmovers & Escorts',
-    image: 'https://omnipermits.com/storage/article/es11/heavy-haul-excavator-transport-lowboy-trailer-usa-cmp.webp',
-    desc: 'Specialized project freight with superload negotiation, escort coordination, and detention defense.',
-  },
+    image: 'https://forceheavyhaul.com/images/kenworth-scraper.jpg',
+    desc: 'Oversized machinery, heavy equipment, superload negotiation, and escort coordination.'
+  }
 ];
+
+
 const FILTERS = [
   { id: 'all', label: 'All Equipment (9)' },
   { id: 'van', label: 'Van, Reefer & Power Only' },
   { id: 'specialized', label: 'Flatbed, Step Deck & RGN' },
   { id: 'light', label: 'Box Truck & Hotshot' },
 ];
+
 
 const DESK_PERKS = [
   {

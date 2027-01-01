@@ -6,6 +6,7 @@ import ServicesPage from './pages/ServicesPage.jsx';
 import BookLoadPage from './pages/BookLoadPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import DispatchGlassSection from './pages/DispatchGlassSection.jsx';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -26,8 +27,10 @@ export default function App() {
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
 
       <main className="flex-1">
-
         {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
+        {currentPage === 'dispatch-glass' && (
+          <DispatchGlassSection onNavigate={handleNavigate} />
+        )}
         {currentPage === 'services' && <ServicesPage onNavigate={handleNavigate} />}
         {currentPage === 'book' && <BookLoadPage onNotify={showToast} />}
         {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}

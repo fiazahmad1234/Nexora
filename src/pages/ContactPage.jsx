@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { saveSubmission } from '../lib/saveSubmission';
 const TRUCK_IMAGE =
@@ -64,40 +63,75 @@ function ContactIcon({ type }) {
 export default function ContactPage({ onNotify }) {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [progressLabel, setProgressLabel] = useState("");
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
- 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
 
-  try {
-    await saveSubmission({
-      type: 'contact',
-      data: form,
-      status: 'New'
-    });
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setProgress(15);
+    setProgressLabel("Validating inquiry...");
 
-    setSubmitted(true);
-    setForm(initialForm);
+    let stepTimer;
+    let midTimer;
 
-    if (onNotify) {
-      onNotify(
-        'Your inquiry has been submitted successfully.',
-        'success'
-      );
+    try {
+      stepTimer = setTimeout(() => {
+        setProgress(45);
+        setProgressLabel("Sending to Nexora team...");
+      }, 180);
+
+      midTimer = setTimeout(() => {
+        setProgress(75);
+        setProgressLabel("Saving inquiry...");
+      }, 420);
+
+      await saveSubmission({
+        type: 'contact',
+        data: form,
+        status: 'New'
+      });
+
+      clearTimeout(stepTimer);
+      clearTimeout(midTimer);
+
+      setProgress(100);
+      setProgressLabel("Submitted");
+      setSubmitted(true);
+      setForm(initialForm);
+
+      if (onNotify) {
+        onNotify(
+          'Your inquiry has been submitted successfully.',
+          'success'
+        );
+      }
+
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setProgress(0);
+        setProgressLabel("");
+      }, 1200);
+    } catch (error) {
+      clearTimeout(stepTimer);
+      clearTimeout(midTimer);
+      console.error('Contact submission error:', error);
+      setProgress(0);
+      setProgressLabel("");
+      setIsSubmitting(false);
+      if (onNotify) {
+        onNotify('Unable to submit your inquiry. Please try again.', 'error');
+      }
     }
-
-  } catch (error) {
-    console.error('Contact submission error:', error);
-    if (onNotify) {
-      onNotify('Unable to submit your inquiry. Please try again.', 'error');
-    }
-  }
-};
-
+  };
 
   const inputClass =
     "w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-4 py-3.5 text-sm text-[#10243d] outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:ring-4 focus:ring-teal-600/10";
@@ -295,14 +329,7 @@ const handleSubmit = async (e) => {
               </p>
             </div>
 
-            {submitted && (
-              <div className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm font-semibold text-teal-800">
-                Thank you! Your form has been submitted in this demo.
-                Connect an email service or backend to receive inquiries.
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form id="contact-form" onSubmit={handleSubmit} className="space-y-5">
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -401,16 +428,45 @@ const handleSubmit = async (e) => {
                 />
               </div>
 
+              {(isSubmitting || progress > 0) && (
+                <div aria-live="polite">
+                  <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-teal-800">
+                    <span>{progressLabel || "Submitting..."}</span>
+                    <span className="font-mono">{progress}%</span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progress}
+                    className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#0f766e] to-[#f97316] transition-all duration-300 ease-out"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {submitted && (
+                <div className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm font-semibold text-teal-800">
+                  Thank you! Your form has been submitted in this demo.
+                  Connect an email service or backend to receive inquiries.
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#0f766e] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-teal-900/15 transition hover:-translate-y-1 hover:bg-[#0b5f59] hover:shadow-xl"
+                disabled={isSubmitting}
+                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#0f766e] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-teal-900/15 transition hover:-translate-y-1 hover:bg-[#0b5f59] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
               >
-                Submit Your Inquiry
+                {isSubmitting ? `Submitting (${progress}%)...` : "Submit Your Inquiry"}
                 <ArrowIcon />
               </button>
 
               <p className="text-center text-xs text-slate-400">
-                * Required fields. Your information is used to respond to
+- Required fields. Your information is used to respond to
                 your inquiry.
               </p>
             </form>

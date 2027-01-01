@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 const EQUIPMENT_LINKS = [
@@ -11,6 +10,7 @@ const EQUIPMENT_LINKS = [
 
 const PAGE_LINKS = [
   { id: 'home', label: 'Home' },
+  { id: 'dispatch-glass', label: 'Dispatch Command' },
   { id: 'services', label: 'Services' },
   { id: 'book', label: 'Book a Load' },
   { id: 'about', label: 'About Us' },
@@ -20,7 +20,6 @@ const PAGE_LINKS = [
 export default function Footer({ onNavigate }) {
   return (
     <footer className="relative overflow-hidden border-t border-[#16344c] bg-[#071b32] text-slate-300">
-
       {/* Decorative Background */}
       <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#0f766e]/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-[#f97316]/5 blur-3xl" />
@@ -28,7 +27,6 @@ export default function Footer({ onNavigate }) {
       {/* Top Dispatch Strip */}
       <div className="relative border-b border-white/10 bg-gradient-to-r from-[#0b2541] via-[#0c3046] to-[#0f766e]/40">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 py-7 sm:flex-row sm:items-center">
-
           <div className="flex items-center gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10">
               <span className="relative flex h-3 w-3">
@@ -58,10 +56,10 @@ export default function Footer({ onNavigate }) {
 
             <button
               type="button"
-              onClick={() => onNavigate('contact')}
+              onClick={() => onNavigate('dispatch-glass')}
               className="rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white transition hover:border-teal-400/50 hover:bg-teal-400/10"
             >
-              Carrier Setup
+              Dispatch Command
             </button>
           </div>
         </div>
@@ -69,25 +67,21 @@ export default function Footer({ onNavigate }) {
 
       {/* Main Footer */}
       <div className="relative mx-auto max-w-7xl px-5 pb-7 pt-14">
-
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
-
           {/* Brand Column */}
           <div className="lg:col-span-4">
-
-            {/* Same Header Logo */}
             <button
               type="button"
               onClick={() => onNavigate('home')}
               className="group mb-5 flex items-center gap-3 text-left focus:outline-none"
             >
-             <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/30 bg-white/5 shadow-lg shadow-teal-950/30 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-orange-400/70">
-  <img
-    src="/images/logu.png"
-    alt="Nexora Logistics Logo"
-    className="block h-full w-full object-contain"
-  />
-</span>
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-teal-400/30 bg-white/5 shadow-lg shadow-teal-950/30 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-orange-400/70">
+                <img
+                  src="/images/logu.png"
+                  alt="Nexora Logistics Logo"
+                  className="block h-full w-full object-contain"
+                />
+              </span>
 
               <span className="leading-none">
                 <span className="block text-xl font-extrabold tracking-tight text-white">
@@ -106,7 +100,11 @@ export default function Footer({ onNavigate }) {
             </p>
 
             {/* Reviews */}
-            <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-[#0b2541] px-4 py-3 shadow-lg shadow-black/10">
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="mt-6 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-[#0b2541] px-4 py-3 text-left shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:border-teal-400/50"
+            >
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f97316]/10 text-lg text-[#f97316]">
                 ★
               </div>
@@ -121,7 +119,7 @@ export default function Footer({ onNavigate }) {
                   340+ Carrier Reviews
                 </p>
               </div>
-            </div>
+            </button>
           </div>
 
           {/* Quick Links */}
@@ -182,7 +180,6 @@ export default function Footer({ onNavigate }) {
             </h4>
 
             <ul className="space-y-4 text-sm">
-
               {/* Phone */}
               <li className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-400/10 text-teal-300">
@@ -234,9 +231,14 @@ export default function Footer({ onNavigate }) {
                     Location
                   </p>
 
-                  <p className="leading-relaxed text-slate-400">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=420+Commerce+Pkwy+Dallas+TX+75201"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="leading-relaxed text-slate-400 transition hover:text-teal-300"
+                  >
                     420 Commerce Pkwy, Dallas, TX 75201
-                  </p>
+                  </a>
                 </div>
               </li>
             </ul>
@@ -250,7 +252,6 @@ export default function Footer({ onNavigate }) {
 
         {/* Bottom Legal Bar */}
         <div className="flex flex-col items-start justify-between gap-4 pt-6 text-xs sm:flex-row sm:items-center">
-
           <span className="text-slate-500">
             © 2027 Nexora Logistics. All rights reserved.
           </span>
